@@ -1,8 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <Product>CommBench</Product>
     <DesktopFeature>Communication</DesktopFeature>
     <DefineConstants>$(DefineConstants);KAWATTAYO_COMMUNICATION_ONLY</DefineConstants>
-    <DefaultItemExcludes>$(DefaultItemExcludes);shared/**;cli/**;build/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);shared/**;cli/**;build/**;tests/**</DefaultItemExcludes>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kawattayo.Core.Tests" />
+  </ItemGroup>
   <Import Project="shared/avalonia/SplitDesktop.targets" />
 </Project>

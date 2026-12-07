@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace ShareFileWatch;
 
-/// @brief 公式Releaseの検証済みZIPだけを、かわったよの隣に実行せず配置する。
+/// @brief 公式Releaseの検証済みZIPだけを、CommBenchの隣に実行せず配置する。
 internal static class TrafficNodeInstaller
 {
     internal const string ReleasePage = "https://github.com/NbHtmm/Kawattayo/releases";

@@ -71,7 +71,7 @@ internal sealed partial class CommunicationIntegrationSettings
             }
         };
         return OptionGroup("通信模擬 · TrafficNode",
-            IntegrationText("TrafficNodeは別配布です。既に導入したEXEを登録するか、かわったよの隣の plugins フォルダーへ取得します。"),
+            IntegrationText("TrafficNodeは別配布です。既に導入したEXEを登録するか、CommBenchの隣の plugins フォルダーへ取得します。"),
             path, Bar(choose, save), Bar(link, download, cancel), progress, status);
     }
 

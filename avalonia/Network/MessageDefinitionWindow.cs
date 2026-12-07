@@ -7,7 +7,7 @@ namespace ShareFileWatch;
 /// タイトルバーには部品の「表示」「設定」と、他のツール画面と共通の「共通設定」「ツール」を並べる。
 internal sealed class MessageDefinitionWindow : Window
 {
-    private const string BaseTitle = "かわったよ | メッセージ定義";
+    private const string BaseTitle = "CommBench | メッセージ定義";
     internal bool _closeConfirmed;
 
     /// @brief ウィンドウに置いた編集部品。

@@ -1,9 +1,18 @@
-# 通信マップ・メッセージ定義・通信模擬
+# CommBench
 
-Windows x64 と .NET 10 SDK。共有コードは shared サブモジュールでコミットを固定します。
+通信マップ・電文定義・通信模擬。
 
-    git submodule update --init
-    dotnet build Kawattayo.Communication.csproj -c Release
-    dotnet publish Kawattayo.Communication.csproj -c Release -r win-x64 -p:PublishAot=true -p:KawattayoLocalRestore=true -o build/publish
+[取扱説明書](docs/user/README.md) · [開発仕様](docs/developer/architecture.md)
 
-配布時はアプリごとに別のフォルダーへ置いてください。設定・データは実行ファイルの隣に保存します。
+## ビルドと試験
+
+Windows x64、.NET 10 SDK、PowerShell 7 が必要です。Native AOTの配布には、Visual Studio Build Tools の C++ ビルドツールと Windows SDK も必要です。
+
+```powershell
+git submodule update --init
+dotnet test tests/Unit/CommBench.Tests.csproj -c Release -p:KawattayoLocalRestore=true
+pwsh -File tests/Integration/Run-Tests.ps1
+pwsh -File tool/build.ps1 -OutputDirectory build/publish
+```
+
+出力先には未作成のフォルダーを指定してください。他アプリのリポジトリは不要です。共通コードは `shared` の固定コミットを使用します。

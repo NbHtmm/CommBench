@@ -36,7 +36,7 @@ internal sealed partial class CommunicationMapWindow : Window
     {
         _observationLaunch = observationLaunch;
         _elevatedMap = observationLaunch is not null;
-        Title = _elevatedMap ? "かわったよ | 通信マップ（管理者）" : "かわったよ | 通信マップ";
+        Title = _elevatedMap ? "CommBench | 通信マップ（管理者）" : "CommBench | 通信マップ";
         AutomationProperties.SetAutomationId(this, "CommunicationMap");
         Width = 1440;
         Height = 790;
