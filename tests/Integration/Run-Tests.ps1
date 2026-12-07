@@ -1,6 +1,6 @@
 # Publish a dedicated copy and test the built-in simulation via localhost only.
 [CmdletBinding()]
-param()
+param([string]$Executable)
 $ErrorActionPreference = 'Stop'
 
 # 配布版の子プロセスを実ネットワークで検証する。GUI の通し試験とは別のケース。
@@ -67,8 +67,13 @@ function Assert-SctMockReply($Client, [Net.IPEndPoint]$Target, [byte]$Expected) 
 
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
 $root = Join-Path $repo ('build/mock-test-' + [guid]::NewGuid().ToString('N'))
-$app = Join-Path $root 'app'
-& dotnet publish (Join-Path $repo 'CommBench.csproj') -c Release -r win-x64 -p:KawattayoLocalRestore=true -o $app
-if ($LASTEXITCODE -ne 0) { throw 'CommBench publish failed.' }
-Invoke-SctMapMockWorker (Join-Path $app 'CommBench.exe') $root
+if ($Executable) {
+    $Executable = (Get-Item -LiteralPath $Executable).FullName
+} else {
+    $app = Join-Path $root 'app'
+    & dotnet publish (Join-Path $repo 'CommBench.csproj') -c Release -r win-x64 -p:KawattayoLocalRestore=true -o $app
+    if ($LASTEXITCODE -ne 0) { throw 'CommBench publish failed.' }
+    $Executable = Join-Path $app 'CommBench.exe'
+}
+Invoke-SctMapMockWorker $Executable $root
 Get-Content -LiteralPath (Join-Path $root 'observations.txt')
